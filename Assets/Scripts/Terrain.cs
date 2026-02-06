@@ -125,7 +125,7 @@ public class Terrain
                 float u = (float)x / gridX;
                 float v = (float)z / gridZ;
 
-                uvs[i] = new Vector2(u, v);
+                uvs[i] = new Vector2(u, v) * data.TextureTiling;
             }
         }
 
@@ -137,8 +137,6 @@ public class Terrain
         mesh.SetUVs(0, uvs, 0, vertCount);
         mesh.SetColors(colors, 0, vertCount);
 
-        // After updating the Mesh data, recalculate the normals. 
-        // If the Mesh uses shaders with normal maps, also call RecalculateTangents for proper lighting.
         mesh.RecalculateNormals();
         mesh.RecalculateTangents();
 

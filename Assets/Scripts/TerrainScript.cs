@@ -17,6 +17,8 @@ public struct TerrainData
     public Color ValleyColor;
     public bool UsePerlinNoise;
     public float PerlinScale;
+    public Vector2 TextureTiling;
+
 }
 
 public struct TerrainReturnData
@@ -84,6 +86,7 @@ public class TerrainScript : MonoBehaviour
         data.MiddlePointRadius = middlePointRadius;
         data.UsePerlinNoise = usePerlinNoise;
         data.PerlinScale = perlinScale;
+        data.TextureTiling = textureTiling;
 
         TerrainReturnData terrainData = terrain.Regenerate(data);
 
@@ -95,7 +98,7 @@ public class TerrainScript : MonoBehaviour
         GetComponent<MeshFilter>().mesh = mesh;
 
         MeshRenderer renderer = GetComponent<MeshRenderer>();
-        terrainMaterial.mainTextureScale = textureTiling;
+        //terrainMaterial.mainTextureScale = textureTiling;
 
         renderer.sharedMaterial = terrainMaterial;
     }
@@ -135,7 +138,6 @@ public class TerrainScript : MonoBehaviour
 
         
     }
-
 
     private void OnDrawGizmosSelected()
     {
