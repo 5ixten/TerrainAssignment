@@ -36,19 +36,19 @@ public class TerrainScript : MonoBehaviour
     [Header("Form")]
     [SerializeField] Texture2D heightMap;
     [SerializeField] Vector2Int cornerResolution = new Vector2Int(256, 256);
-    [SerializeField] Vector2 terrainSize = new Vector2(1, 1);
-    [SerializeField] float terrainHeight = 0.167f;
+    [SerializeField] Vector2 terrainSize = new Vector2(50, 50);
+    [SerializeField] float terrainHeight = 9;
     [SerializeField] bool usePerlinNoise = false;
-    [SerializeField] float perlinScale = 10f;
+    [SerializeField] float perlinScale = 50;
 
     [Space(20)]
     [SerializeField] Vector2 middlePoint = Vector2.zero;
-    [SerializeField] int middlePointRadius = 4;
+    [SerializeField] int middlePointRadius = 25;
     [SerializeField] bool useMiddlePoint = false;
     [Space(20)]
 
     [Header("Texturing")]
-    [SerializeField] Vector2 textureTiling = new Vector2(5, 5);
+    [SerializeField] Vector2 textureTiling = new Vector2(2, 2);
     [SerializeField] Material terrainMaterial;
     [SerializeField] bool breaker;
     [Space(20)]
@@ -57,11 +57,11 @@ public class TerrainScript : MonoBehaviour
     [SerializeField] Color valleyColor;
 
     [Header("World Settings")]
-    [SerializeField] float waveCrazyManipulator = 1;
+    [SerializeField] float waveCrazyManipulator = 3;
 
     [Header("Gizmos")]
     [SerializeField] bool drawNormals;
-    [SerializeField, Range(1, 50)] int drawLength = 5;
+    [SerializeField, Range(0.01f, 50)] float drawLength = 5;
 
     TerrainData data = new TerrainData();
     Mesh mesh;
@@ -70,6 +70,12 @@ public class TerrainScript : MonoBehaviour
 
     public void Regenerate()
     {
+        if (heightMap == null)
+        {
+            print("Heightmap is null, cannot generate terrain.");
+            return;
+        }
+
         if (terrain == null) terrain = new Terrain();
 
         // Vid omgenerering ska ingen omallokering för geometridatan göras
